@@ -1,12 +1,5 @@
-# KubeDesk - https://kubedesk.app
-# Robots.txt
-
+# https://kubedesk.app
 User-agent: *
 Allow: /
 
-# Sitemap location
 Sitemap: https://kubedesk.app/sitemap.xml
-
-# Crawl-delay (optional, be polite to crawlers)
-Crawl-delay: 1
-

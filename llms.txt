@@ -1,0 +1,22 @@
+# KubeDesk
+
+> KubeDesk is a native macOS app (SwiftUI) for working with Kubernetes clusters: cluster health, workloads, configuration, logs, shells and Helm in a Mac interface. Two editions on the Mac App Store: KubeDesk Basic (free) and KubeDesk Pro (US$9.99/month after a 2-week free trial). Requires macOS 14 Sonoma or later; runs on Apple silicon and Intel.
+
+## Key facts
+
+- Works with any cluster in your kubeconfig: Amazon EKS, Google GKE, Azure AKS, minikube, kind, Docker Desktop, k3s and self-managed clusters.
+- Clusters that sign in through a cloud CLI (aws, gcloud, kubelogin) use the free, open-source KubeDesk helper, installed with `brew install kubedeskpro/tap/kubedesk-helper`. It runs only on the local Mac.
+- Privacy: no account, no analytics, no crash reporting, no telemetry; kubeconfig and credentials stay on the device.
+- Basic (free): Overview dashboard and Operations window (health and problems across clusters), pods, deployments, StatefulSets, DaemonSets, Jobs, CronJobs, services, ingresses, config maps, secrets, volumes and namespaces, live logs with search and a container picker, command palette (⌘K), YAML editing, deployment rollback, change history, port forwarding from a pod or service.
+- Pro adds: Helm releases with revision history and rollback, an integrated terminal with saved commands, nodes, cluster events, custom resources (CRDs) and saved port-forward profiles.
+- Large clusters: lists load page by page with progress; secrets and config maps load as lightweight rows with values fetched on demand.
+- Current version: 1.5.1 (December 2026).
+
+## Links
+
+- [Home](https://kubedesk.app/): overview, screenshots, Basic vs Pro, FAQ
+- [KubeDesk Basic on the Mac App Store](https://apps.apple.com/app/kubedesk-basic/id6756553008)
+- [KubeDesk Pro on the Mac App Store](https://apps.apple.com/app/kubedesk-pro/id6754831864)
+- [Support](https://kubedesk.app/support.html)
+- [Privacy policy](https://kubedesk.app/privacy.html)
+- [KubeDesk helper source](https://github.com/kubedeskpro/kubedesk-helper)

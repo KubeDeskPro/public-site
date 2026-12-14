@@ -1,905 +1,399 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KubeDesk – Native Kubernetes Dashboard for macOS | Free & Pro</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KubeDesk – Native Kubernetes App for Mac | Free Kubernetes GUI for macOS</title>
+<meta name="description" content="KubeDesk is a native Mac app for Kubernetes. Browse workloads, stream logs, open shells, manage Helm and watch cluster health. Free Basic, or Pro with a 2-week trial.">
+<link rel="canonical" href="https://kubedesk.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-itunes-app" content="app-id=6756553008">
 
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="KubeDesk is a powerful native macOS app for managing Kubernetes clusters. Less kubectl, more control. Free Basic version or Pro with 2-week trial. Supports AWS EKS, GCP GKE, Azure AKS, and local clusters.">
-    <meta name="keywords" content="Kubernetes, macOS, K8s, cluster management, kubectl GUI, AWS EKS, GCP GKE, Azure AKS, DevOps, container orchestration, Mac App Store, Kubernetes dashboard, Kubernetes Mac app, free kubernetes tool, Helm dashboard">
-    <meta name="author" content="KubeDesk">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://kubedesk.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KubeDesk">
+<meta property="og:url" content="https://kubedesk.app/">
+<meta property="og:title" content="KubeDesk – Kubernetes, the Mac Way">
+<meta property="og:description" content="A native macOS app for Kubernetes: cluster health, workloads, logs, shells and Helm. Free Basic edition, or Pro with a 2-week free trial.">
+<meta property="og:image" content="https://kubedesk.app/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The KubeDesk Overview dashboard showing cluster health and pods with issues">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KubeDesk – Kubernetes, the Mac Way">
+<meta name="twitter:description" content="A native macOS app for Kubernetes: cluster health, workloads, logs, shells and Helm.">
+<meta name="twitter:image" content="https://kubedesk.app/img/og-image.jpg">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kubedesk.app/">
-    <meta property="og:title" content="KubeDesk – Kubernetes, the Mac Way">
-    <meta property="og:description" content="A powerful native macOS app for managing Kubernetes clusters. Less kubectl, more control. Free Basic version available.">
-    <meta property="og:image" content="https://kubedesk.app/img/resized-dashboard.png">
-    <meta property="og:site_name" content="KubeDesk">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" as="image" type="image/webp" href="/img/screens/overview-1000.webp"
+      imagesrcset="/img/screens/overview-1000.webp 1000w, /img/screens/overview-2000.webp 2000w" imagesizes="(max-width: 1040px) 100vw, 1000px">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://kubedesk.app/">
-    <meta name="twitter:title" content="KubeDesk – Kubernetes, the Mac Way">
-    <meta name="twitter:description" content="A powerful native macOS app for managing Kubernetes clusters. Less kubectl, more control. Free Basic version available.">
-    <meta name="twitter:image" content="https://kubedesk.app/img/resized-dashboard.png">
-
-    <!-- App Store Smart Banner -->
-    <meta name="apple-itunes-app" content="app-id=6756553008">
-
-    <!-- Structured Data / Schema.org -->
-    <script type="application/ld+json">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "KubeDesk",
-        "operatingSystem": "macOS",
-        "applicationCategory": "DeveloperApplication",
-        "description": "A powerful native macOS application for managing Kubernetes clusters. Supports AWS EKS, GCP GKE, Azure AKS, and local clusters.",
-        "url": "https://kubedesk.app",
-        "downloadUrl": "https://apps.apple.com/ca/app/kubedesk-basic/id6756553008",
-        "screenshot": "https://kubedesk.app/img/resized-dashboard.png",
-        "softwareVersion": "1.0",
-        "offers": [
-            {
-                "@type": "Offer",
-                "name": "KubeDesk Basic",
-                "price": "0",
-                "priceCurrency": "USD",
-                "description": "Free forever with core Kubernetes management features"
-            },
-            {
-                "@type": "Offer",
-                "name": "KubeDesk Pro",
-                "price": "9.99",
-                "priceCurrency": "USD",
-                "description": "Full-featured with Helm, Terminal, CRDs, and more. 2-week free trial."
-            }
-        ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "ratingCount": "1"
-        }
+      "@type": "Organization",
+      "@id": "https://kubedesk.app/#org",
+      "name": "KubeDesk",
+      "url": "https://kubedesk.app/",
+      "logo": "https://kubedesk.app/img/icon-512.png",
+      "email": "admin@kubedesk.app"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kubedesk.app/#site",
+      "url": "https://kubedesk.app/",
+      "name": "KubeDesk",
+      "publisher": { "@id": "https://kubedesk.app/#org" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kubedesk.app/#basic",
+      "name": "KubeDesk Basic",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Kubernetes client",
+      "operatingSystem": "macOS 14 or later",
+      "softwareVersion": "1.5.1",
+      "description": "Free native macOS app for Kubernetes: cluster health, workloads, configuration, networking, storage, logs and a command palette.",
+      "url": "https://kubedesk.app/",
+      "downloadUrl": "https://apps.apple.com/app/kubedesk-basic/id6756553008",
+      "installUrl": "https://apps.apple.com/app/kubedesk-basic/id6756553008",
+      "image": "https://kubedesk.app/img/icon-512.png",
+      "screenshot": "https://kubedesk.app/img/screens/overview-2000.webp",
+      "publisher": { "@id": "https://kubedesk.app/#org" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kubedesk.app/#pro",
+      "name": "KubeDesk Pro",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Kubernetes client",
+      "operatingSystem": "macOS 14 or later",
+      "softwareVersion": "1.5.1",
+      "description": "Everything in KubeDesk Basic plus Helm releases and rollback, an integrated terminal, nodes, events, custom resources and port-forward profiles.",
+      "url": "https://kubedesk.app/",
+      "downloadUrl": "https://apps.apple.com/app/kubedesk-pro/id6754831864",
+      "installUrl": "https://apps.apple.com/app/kubedesk-pro/id6754831864",
+      "image": "https://kubedesk.app/img/icon-512.png",
+      "screenshot": [
+        "https://kubedesk.app/img/screens/overview-2000.webp",
+        "https://kubedesk.app/img/screens/operations-2000.webp",
+        "https://kubedesk.app/img/screens/logs-2000.webp",
+        "https://kubedesk.app/img/screens/helm-2000.webp"
+      ],
+      "publisher": { "@id": "https://kubedesk.app/#org" },
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "description": "Monthly subscription with a 2-week free trial, through the Mac App Store."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kubedesk.app/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is KubeDesk?",
+          "acceptedAnswer": { "@type": "Answer", "text": "KubeDesk is a native macOS app for working with Kubernetes clusters. It shows cluster health, workloads, configuration, logs and Helm releases in a Mac interface, so you spend less time typing kubectl commands." } },
+        { "@type": "Question", "name": "Is KubeDesk free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. KubeDesk Basic is free on the Mac App Store. KubeDesk Pro adds Helm, an integrated terminal, nodes, events, custom resources and port-forward profiles for US$9.99 a month after a 2-week free trial." } },
+        { "@type": "Question", "name": "Which Kubernetes clusters does KubeDesk work with?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any cluster in your kubeconfig, including Amazon EKS, Google GKE, Azure AKS, minikube, kind, Docker Desktop and k3s. Clusters that sign in through a cloud CLI (EKS, GKE, AKS) use the free KubeDesk helper, installed with Homebrew." } },
+        { "@type": "Question", "name": "What are the system requirements?",
+          "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 Sonoma or later, on Apple silicon or Intel Macs." } },
+        { "@type": "Question", "name": "Does KubeDesk send my cluster data anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. KubeDesk talks directly to your clusters from your Mac. It has no accounts, analytics, crash reporting or telemetry, and your kubeconfig and credentials never leave your device." } },
+        { "@type": "Question", "name": "How is KubeDesk different from Lens or k9s?",
+          "acceptedAnswer": { "@type": "Answer", "text": "KubeDesk is a Mac-only app built with SwiftUI, so it looks and behaves like other Mac apps and is distributed through the Mac App Store. k9s is a terminal UI and Lens is a cross-platform desktop app; KubeDesk is for people who want a native graphical Kubernetes client on macOS." } },
+        { "@type": "Question", "name": "Does KubeDesk handle large clusters?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Long lists appear page by page as they load, secrets and config maps load as lightweight rows with values fetched only when you open one, and list requests are compressed." } }
+      ]
     }
-    </script>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="img/KubeDesk-Transparent.png">
-    <link rel="apple-touch-icon" href="img/KubeDesk-Transparent.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary: #8b5cf6;
-            --accent: #06b6d4;
-            --dark: #0f172a;
-            --gray-900: #1e293b;
-            --gray-700: #334155;
-            --gray-500: #64748b;
-            --gray-300: #cbd5e1;
-            --gray-100: #f1f5f9;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: var(--gray-900);
-            background: var(--dark);
-            overflow-x: hidden;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 50%, var(--gray-900) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
-            animation: rotate 30s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            backdrop-filter: blur(20px);
-            background: rgba(15, 23, 42, 0.8);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .logo {
-            font-size: 1.5em;
-            font-weight: 800;
-            color: var(--white);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo span {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: var(--gray-300);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--white);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 140px 40px 60px;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5em, 6vw, 4em);
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 20px;
-            line-height: 1.1;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: 1.3em;
-            color: var(--gray-300);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            font-weight: 400;
-        }
-
-        .app-store-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .app-store-btn {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 14px 28px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .app-store-btn.basic {
-            background: var(--white);
-            color: var(--dark);
-        }
-
-        .app-store-btn.pro {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--white);
-        }
-
-        .app-store-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-        }
-
-        .app-store-btn .apple-icon {
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
-        }
-
-        .app-store-btn.basic .apple-icon {
-            fill: var(--dark);
-        }
-
-        .app-store-btn.pro .apple-icon {
-            fill: var(--white);
-        }
-
-        /* App Icon Placements */
-        .hero-app-icon {
-            width: 120px;
-            height: 120px;
-            margin-bottom: 25px;
-            border-radius: 22px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .pre-download-icon {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 20px;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .cta-app-icon {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 25px;
-            border-radius: 20px;
-            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.4);
-        }
-
-        .footer-app-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        .app-store-btn .label {
-            font-size: 0.75em;
-            opacity: 0.7;
-            display: block;
-        }
-
-        .app-store-btn .name {
-            font-size: 1.1em;
-            display: block;
-        }
-
-        /* Carousel */
-        .carousel-container {
-            position: relative;
-            max-width: 1000px;
-            margin: 50px auto 0;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-        }
-
-        .carousel {
-            display: flex;
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            position: relative;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            display: block;
-        }
-
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.5em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            z-index: 20;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .carousel-btn.prev { left: 20px; }
-        .carousel-btn.next { right: 20px; }
-
-        .carousel-dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 20;
-        }
-
-        .carousel-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .carousel-dot.active {
-            background: white;
-            transform: scale(1.2);
-        }
-
-        /* Sections */
-        .section {
-            padding: 100px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-dark {
-            background: var(--dark);
-            color: var(--white);
-        }
-
-        .section-light {
-            background: var(--white);
-            color: var(--dark);
-        }
-
-        .section-gradient {
-            background: linear-gradient(135deg, var(--gray-100) 0%, var(--white) 100%);
-        }
-
-        .section-title {
-            font-size: 2.5em;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.2em;
-            color: var(--gray-500);
-            max-width: 600px;
-            margin: 0 auto 60px;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 30px;
-            transition: all 0.3s;
-        }
-
-        .section-light .feature-card {
-            background: var(--white);
-            border: 1px solid var(--gray-300);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .feature-icon {
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.3em;
-            margin-bottom: 10px;
-            color: var(--white);
-        }
-
-        .section-light .feature-card h3 {
-            color: var(--dark);
-        }
-
-        .feature-card p {
-            color: var(--gray-300);
-            line-height: 1.7;
-        }
-
-        .section-light .feature-card p {
-            color: var(--gray-500);
-        }
-
-        /* Comparison Table */
-        .comparison-wrapper {
-            overflow-x: auto;
-        }
-
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--white);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-        }
-
-        .comparison-table th,
-        .comparison-table td {
-            padding: 20px 30px;
-            text-align: left;
-            border-bottom: 1px solid var(--gray-100);
-        }
-
-        .comparison-table thead th {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            font-weight: 600;
-            font-size: 1.1em;
-        }
-
-        .comparison-table thead th:first-child {
-            text-align: left;
-        }
-
-        .comparison-table thead th:not(:first-child) {
-            text-align: center;
-        }
-
-        .comparison-table td:not(:first-child) {
-            text-align: center;
-        }
-
-        .comparison-table tbody tr:hover {
-            background: var(--gray-100);
-        }
-
-        .comparison-table .check {
-            color: #10b981;
-            font-size: 1.5em;
-        }
-
-        .comparison-table .cross {
-            color: var(--gray-300);
-            font-size: 1.5em;
-        }
-
-        .plan-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .plan-name {
-            font-size: 1.3em;
-            font-weight: 700;
-        }
-
-        .plan-price {
-            font-size: 0.9em;
-            opacity: 0.9;
-            margin-top: 5px;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            text-align: center;
-            padding: 80px 40px;
-        }
-
-        .cta-section h2 {
-            color: white;
-            font-size: 2.5em;
-            margin-bottom: 20px;
-        }
-
-        .cta-section p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1.2em;
-            margin-bottom: 40px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: var(--gray-300);
-            padding: 60px 40px;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: var(--gray-300);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--white);
-        }
-
-        .footer-bottom {
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.9em;
-            color: var(--gray-500);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav {
-                padding: 15px 20px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero-content {
-                padding: 120px 20px 40px;
-            }
-
-            .hero h1 {
-                font-size: 2em;
-            }
-
-            .app-store-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .section {
-                padding: 60px 20px;
-            }
-
-            .carousel-btn {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2em;
-            }
-
-            .comparison-table th,
-            .comparison-table td {
-                padding: 15px;
-                font-size: 0.9em;
-            }
-        }
-    </style>
+  ]
+}
+</script>
+
+<style>
+:root{--bg:#0b1120;--bg2:#111a2e;--card:#151f36;--line:rgba(255,255,255,.09);--text:#e5e9f2;--muted:#94a3b8;--dim:#64748b;--accent:#6366f1;--accent2:#8b5cf6;--cyan:#22d3ee;--ok:#34d399;--light:#f6f7fb;--ink:#0f172a;--ink2:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 12px;z-index:99}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;text-decoration:none;color:#fff}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem}.nav ul a:hover{color:#fff}
+
+/* Hero */
+.hero{text-align:center;padding:64px 0 24px;background:radial-gradient(1000px 500px at 50% -10%,rgba(99,102,241,.25),transparent 70%)}
+.hero .icon{width:96px;height:96px;margin:0 auto 22px;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.08;letter-spacing:-.02em;color:#fff;font-weight:800}
+h1 span{background:linear-gradient(120deg,var(--accent),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:640px;margin:18px auto 30px;color:var(--muted);font-size:1.15rem}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;transition:transform .2s,box-shadow .2s;text-align:left}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(99,102,241,.35)}
+.btn svg{width:24px;height:24px;flex:none;fill:currentColor}
+.btn small{display:block;font-size:.72rem;font-weight:500;opacity:.75}
+.btn.basic{background:#fff;color:var(--ink)}
+.btn.pro{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.note{margin-top:14px;color:var(--dim);font-size:.9rem}
+
+/* Gallery */
+.gallery{position:relative;max-width:1000px;margin:44px auto 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.track img{width:100%;aspect-ratio:8/5;background:#0f172a}
+.gallery figcaption{margin-top:12px;color:var(--muted);font-size:.92rem}
+.gal-btn{position:absolute;top:calc(50% - 28px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.6);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer}
+.gal-btn.prev{left:12px}.gal-btn.next{right:12px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.28);cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:#fff}
+
+/* Sections */
+section{padding:80px 0;scroll-margin-top:60px}
+.light{background:var(--light);color:var(--ink)}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.01em;line-height:1.2;margin-bottom:14px;text-align:center}
+.sub{max-width:680px;margin:0 auto 44px;text-align:center;color:var(--muted);font-size:1.08rem}
+.light .sub{color:var(--ink2)}
+.what{max-width:780px;margin:0 auto;font-size:1.1rem;color:var(--ink2)}
+.what p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px;list-style:none}
+.facts li{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;font-size:.98rem;color:var(--ink)}
+.facts b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{color:#fff;font-size:1.12rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--muted)}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:6px;background:rgba(139,92,246,.18);color:#c4b5fd}
+kbd{font:600 .85em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:5px;padding:0 5px}
+.works{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin-bottom:26px}
+.works li{background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
+pre{background:var(--ink);color:#e2e8f0;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-width:640px;margin:14px auto 0}
+.center{text-align:center;color:var(--ink2);max-width:720px;margin:0 auto}
+
+/* Table */
+.tablewrap{overflow-x:auto;max-width:860px;margin:0 auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+th,td{padding:14px 18px;border-bottom:1px solid #eef1f6;text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600}
+thead small{display:block;font-weight:500;opacity:.85}
+.y{color:#059669;font-weight:700}.n{color:#94a3b8}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--card)}
+.faq details+details{margin-top:12px}
+.faq summary{cursor:pointer;font-weight:600;color:#fff;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted)}
+.faq code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;color:#c7d2fe}
+
+/* CTA + footer */
+.cta{text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.cta h2{color:#fff}.cta p{color:rgba(255,255,255,.9);margin-bottom:26px}
+.cta .btn.pro{background:#0f172a}
+footer{padding:44px 0;text-align:center;color:var(--dim);font-size:.92rem;border-top:1px solid var(--line)}
+footer nav{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+
+@media (max-width:720px){.nav ul{display:none}section{padding:56px 0}.hero{padding-top:44px}.gal-btn{display:none}th,td{padding:12px 10px;font-size:.92rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="nav">
-        <a href="/" class="logo">
-            <span>KubeDesk</span>
-        </a>
-        <div class="nav-links">
-            <a href="#features">Features</a>
-            <a href="#comparison">Compare</a>
-            <a href="support.html">Support</a>
-            <a href="privacy.html">Privacy</a>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/icon-240.webp" width="28" height="28" alt="">KubeDesk</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#compare">Basic vs Pro</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="/support.html">Support</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <img src="img/KubeDesk-Transparent.png" alt="KubeDesk" class="hero-app-icon">
-            <h1>Kubernetes,<br><span>the Mac Way</span></h1>
-            <p class="hero-subtitle">Less kubectl, more control. A powerful, native macOS app for managing your clusters — available in Basic (free) and Pro.</p>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <img class="icon" src="/img/icon-240.webp" width="96" height="96" alt="KubeDesk app icon">
+    <h1>Kubernetes,<br><span>the Mac Way</span></h1>
+    <p class="lede">KubeDesk is a native macOS app for your Kubernetes clusters. See what's running, find what's broken and fix it, without living in kubectl.</p>
+    <div class="buttons">
+      <a class="btn basic" href="https://apps.apple.com/app/kubedesk-basic/id6756553008?mt=12" rel="noopener">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><small>Free on the Mac App Store</small>KubeDesk Basic</span></a>
+      <a class="btn pro" href="https://apps.apple.com/app/kubedesk-pro/id6754831864?mt=12" rel="noopener">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><small>2-week free trial</small>KubeDesk Pro</span></a>
+    </div>
+    <p class="note">macOS 14 Sonoma or later · Apple silicon and Intel · Version 1.5.1</p>
 
-            <!-- Image Carousel -->
-            <div class="carousel-container">
-                <div class="carousel" id="carousel">
-                    <div class="carousel-slide"><img src="img/resized-dashboard.png" alt="Dashboard"></div>
-                    <div class="carousel-slide"><img src="img/rezied-pods.png" alt="Pods"></div>
-                    <div class="carousel-slide"><img src="img/resized-deployments.png" alt="Deployments"></div>
-                    <div class="carousel-slide"><img src="img/Command-Pallet.png" alt="Command Palette"></div>
-                    <div class="carousel-slide"><img src="img/Pod-Logs-Full.png" alt="Pod Logs"></div>
-                    <div class="carousel-slide"><img src="img/rezied-terminal.png" alt="Terminal"></div>
-                    <div class="carousel-slide"><img src="img/resized-helm.png" alt="Helm"></div>
-                </div>
-                <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
-                <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
-                <div class="carousel-dots" id="carouselDots"></div>
-            </div>
+    <div class="gallery" aria-roledescription="carousel" aria-label="KubeDesk screenshots">
+      <div class="track" id="track" tabindex="0">
+        <figure><img src="/img/screens/overview-1000.webp" srcset="/img/screens/overview-1000.webp 1000w, /img/screens/overview-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" fetchpriority="high" alt="Overview dashboard: cluster health, resource counts, pods with issues and recent warnings"><figcaption>Overview: cluster health and the pods that need attention.</figcaption></figure>
+        <figure><img src="/img/screens/operations-1000.webp" srcset="/img/screens/operations-1000.webp 1000w, /img/screens/operations-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Operations window listing problems across several clusters"><figcaption>Operations: health and problems across the clusters you watch.</figcaption></figure>
+        <figure><img src="/img/screens/pods-1000.webp" srcset="/img/screens/pods-1000.webp 1000w, /img/screens/pods-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Pods list with status, restarts and a details panel for the selected pod"><figcaption>Pods with live status and a details panel.</figcaption></figure>
+        <figure><img src="/img/screens/logs-1000.webp" srcset="/img/screens/logs-1000.webp 1000w, /img/screens/logs-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Live pod logs in the details panel"><figcaption>Live logs, right next to the pod.</figcaption></figure>
+        <figure><img src="/img/screens/deployments-1000.webp" srcset="/img/screens/deployments-1000.webp 1000w, /img/screens/deployments-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Deployments list with replica status and actions for the selected deployment"><figcaption>Deployments: scale and roll back.</figcaption></figure>
+        <figure><img src="/img/screens/helm-1000.webp" srcset="/img/screens/helm-1000.webp 1000w, /img/screens/helm-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Helm releases list with release details"><figcaption>Helm releases, history and rollback (Pro).</figcaption></figure>
+        <figure><img src="/img/screens/command-palette-1000.webp" srcset="/img/screens/command-palette-1000.webp 1000w, /img/screens/command-palette-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Command palette searching across resources and screens"><figcaption>Jump to anything with ⌘K.</figcaption></figure>
+        <figure><img src="/img/screens/cluster-switcher-1000.webp" srcset="/img/screens/cluster-switcher-1000.webp 1000w, /img/screens/cluster-switcher-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Cluster switcher listing kubeconfig contexts"><figcaption>Switch clusters and namespaces from the keyboard.</figcaption></figure>
+        <figure><img src="/img/screens/nodes-1000.webp" srcset="/img/screens/nodes-1000.webp 1000w, /img/screens/nodes-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Nodes list with capacity and conditions"><figcaption>Nodes and their conditions (Pro).</figcaption></figure>
+        <figure><img src="/img/screens/events-1000.webp" srcset="/img/screens/events-1000.webp 1000w, /img/screens/events-2000.webp 2000w" sizes="(max-width: 1040px) 100vw, 1000px" width="1000" height="625" loading="lazy" alt="Cluster events with warnings highlighted"><figcaption>Cluster events, warnings first (Pro).</figcaption></figure>
+      </div>
+      <button class="gal-btn prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+      <button class="gal-btn next" type="button" aria-label="Next screenshot">&#10095;</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
 
-            <div class="app-store-buttons" style="margin-top: 40px;">
-                <a href="https://apps.apple.com/ca/app/kubedesk-basic/id6756553008?mt=12" class="app-store-btn basic" target="_blank" rel="noopener">
-                    <svg class="apple-icon" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                    <div>
-                        <span class="label">Free Forever</span>
-                        <span class="name">KubeDesk Basic</span>
-                    </div>
-                </a>
-                <a href="https://apps.apple.com/ca/app/kubedesk-pro/id6754831864?mt=12" class="app-store-btn pro" target="_blank" rel="noopener">
-                    <svg class="apple-icon" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                    <div>
-                        <span class="label">2-Week Free Trial</span>
-                        <span class="name">KubeDesk Pro</span>
-                    </div>
-                </a>
-            </div>
+<section class="light" id="about">
+  <div class="wrap">
+    <h2>What is KubeDesk?</h2>
+    <div class="what">
+      <p><strong>KubeDesk is a native Kubernetes client for macOS.</strong> It reads the clusters in your kubeconfig and shows their health, workloads, configuration, networking, storage and logs in a Mac app built with SwiftUI. Common work like finding a crashing pod, reading its logs, scaling a deployment or rolling back a Helm release takes a few clicks or a <kbd>⌘K</kbd> search instead of a string of kubectl commands.</p>
+      <p>It comes in two editions on the Mac App Store: <strong>KubeDesk Basic</strong> is free, and <strong>KubeDesk Pro</strong> adds Helm, an integrated terminal, nodes, events, custom resources and port-forward profiles.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Platform</b>macOS 14 Sonoma or later, Apple silicon and Intel</li>
+      <li><b>Clusters</b>Anything in your kubeconfig: EKS, GKE, AKS, minikube, kind, k3s</li>
+      <li><b>Price</b>Basic free · Pro US$9.99/month after a 2-week trial</li>
+      <li><b>Privacy</b>No account, no analytics, no telemetry</li>
+    </ul>
+  </div>
+</section>
 
-            <p style="color: var(--gray-500); margin-top: 15px; font-size: 0.9em;">
-                Available on the <strong style="color: var(--white);">Mac App Store</strong>
-            </p>
-        </div>
-    </section>
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you check kubectl for, in one window</h2>
+    <p class="sub">Built for developers and platform engineers who want to understand a cluster quickly and act safely.</p>
+    <div class="grid">
+      <article class="card"><h3>Cluster health at a glance</h3><p>The Overview shows ready nodes, healthy and degraded deployments, pods with issues and recent warnings. The Operations window (<kbd>⌘⇧O</kbd>) watches the clusters you choose and lists crash loops, failed rollouts and warning events in one place.</p></article>
+      <article class="card"><h3>Every core resource</h3><p>Pods, Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, Services, Ingresses, ConfigMaps, Secrets, persistent volumes and namespaces, with sortable tables, filters like <code style="color:#c7d2fe">status:failed</code> and a details panel for each object.</p></article>
+      <article class="card"><h3>Logs that keep up</h3><p>Follow logs live, search them, view every pod of a deployment together, read the previous run after a restart, and pick the container on multi-container pods.</p></article>
+      <article class="card"><h3>Find anything with <kbd>⌘K</kbd></h3><p>The command palette searches resources, namespaces and screens across the cluster. Keyboard shortcuts cover switching clusters, namespaces and views.</p></article>
+      <article class="card"><h3>Safe changes</h3><p>Edit YAML in place, scale deployments, roll back to an earlier revision, and mark production clusters read-only until you unlock them. Secret values stay masked until you reveal them.</p></article>
+      <article class="card"><h3>What changed?</h3><p>KubeDesk records changes to deployments, config maps, secrets, services and more while it's open, so each object's Changes tab shows what was modified and when.</p></article>
+      <article class="card"><h3>Helm <span class="tag">PRO</span></h3><p>Browse releases, see each release's revision history, and roll back to an earlier revision.</p></article>
+      <article class="card"><h3>Terminal and shells <span class="tag">PRO</span></h3><p>An integrated terminal with saved commands, plus shells into running pods.</p></article>
+      <article class="card"><h3>Nodes, events and CRDs <span class="tag">PRO</span></h3><p>Node conditions and capacity, the cluster event stream, and any custom resource your cluster defines. Save port-forward profiles and start them in one click.</p></article>
+      <article class="card"><h3>Built for large clusters</h3><p>Long lists appear page by page as they load, with progress. Secrets and config maps load as lightweight rows and fetch their values only when you open one.</p></article>
+    </div>
+  </div>
+</section>
 
+<section class="light" id="clusters">
+  <div class="wrap">
+    <h2>Works with your clusters</h2>
+    <p class="sub">KubeDesk uses the contexts in your kubeconfig, so any cluster you can reach with kubectl works.</p>
+    <ul class="works">
+      <li>Amazon EKS</li><li>Google GKE</li><li>Azure AKS</li><li>minikube</li><li>kind</li><li>Docker Desktop</li><li>k3s</li><li>Self-managed clusters</li>
+    </ul>
+    <p class="center">Clusters that sign in through a cloud CLI (<code>aws</code>, <code>gcloud</code>, <code>kubelogin</code>) use the free, open-source KubeDesk helper, which runs locally on your Mac:</p>
+    <pre><code>brew install kubedeskpro/tap/kubedesk-helper
+brew services start kubedesk-helper</code></pre>
+  </div>
+</section>
 
-    <!-- Features Section -->
-    <section class="section-light" id="features">
-        <div class="section">
-            <h2 class="section-title">Why KubeDesk?</h2>
-            <p class="section-subtitle">Built for developers who want a beautiful, fast, and intuitive way to manage Kubernetes.</p>
+<section class="light" id="compare" style="padding-top:0">
+  <div class="wrap">
+    <h2>KubeDesk Basic vs Pro</h2>
+    <p class="sub">Basic is free and covers day-to-day cluster work. Pro adds the tools for operating clusters.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Basic<small>Free</small></th><th scope="col">Pro<small>2-week free trial</small></th></tr></thead>
+        <tbody>
+          <tr><td>Multiple clusters and namespaces</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Overview and Operations window</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Workloads, config, network and storage resources</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Live logs with search and container picker</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Command palette (⌘K)</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>YAML editing, rollbacks and change history</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Port forwarding from a pod or service</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Helm releases and rollback</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Integrated terminal with saved commands</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Nodes and cluster events</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Custom resources (CRDs)</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><td>Saved port-forward profiles</td><td class="n">—</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🚀</div>
-                    <h3>Native Performance</h3>
-                    <p>Built with SwiftUI for a lightning-fast, responsive macOS experience that feels right at home on your Mac.</p>
-                </div>
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details open><summary>What is KubeDesk?</summary><p>KubeDesk is a native macOS app for working with Kubernetes clusters. It shows cluster health, workloads, configuration, logs and Helm releases in a Mac interface, so you spend less time typing kubectl commands.</p></details>
+      <details><summary>Is KubeDesk free?</summary><p>Yes. KubeDesk Basic is free on the Mac App Store. KubeDesk Pro adds Helm, an integrated terminal, nodes, events, custom resources and port-forward profiles for US$9.99 a month after a 2-week free trial. Prices can vary by country.</p></details>
+      <details><summary>Which Kubernetes clusters does KubeDesk work with?</summary><p>Any cluster in your kubeconfig, including Amazon EKS, Google GKE, Azure AKS, minikube, kind, Docker Desktop and k3s. Clusters that sign in through a cloud CLI use the free KubeDesk helper: <code>brew install kubedeskpro/tap/kubedesk-helper</code>.</p></details>
+      <details><summary>What are the system requirements?</summary><p>macOS 14 Sonoma or later, on Apple silicon or Intel Macs.</p></details>
+      <details><summary>Does KubeDesk send my cluster data anywhere?</summary><p>No. KubeDesk talks directly to your clusters from your Mac. It has no accounts, analytics, crash reporting or telemetry, and your kubeconfig and credentials never leave your device. See the <a href="/privacy.html">privacy policy</a>.</p></details>
+      <details><summary>How is KubeDesk different from Lens or k9s?</summary><p>KubeDesk is a Mac-only app built with SwiftUI, so it looks and behaves like other Mac apps and is distributed through the Mac App Store. k9s is a terminal UI and Lens is a cross-platform desktop app; KubeDesk is for people who want a native graphical Kubernetes client on macOS.</p></details>
+      <details><summary>Does KubeDesk handle large clusters?</summary><p>Yes. Long lists appear page by page as they load, secrets and config maps load as lightweight rows with values fetched only when you open one, and list requests are compressed.</p></details>
+    </div>
+  </div>
+</section>
 
-                <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
-                    <h3>Multi-Cloud Support</h3>
-                    <p>Works seamlessly with AWS EKS, GCP GKE, Azure AKS, and local clusters like Minikube and Docker Desktop.</p>
-                </div>
+<section class="cta">
+  <div class="wrap">
+    <h2>Try KubeDesk on your Mac</h2>
+    <p>Start with Basic for free, or try every feature with Pro's 2-week trial.</p>
+    <div class="buttons">
+      <a class="btn basic" href="https://apps.apple.com/app/kubedesk-basic/id6756553008?mt=12" rel="noopener"><span><small>Free</small>KubeDesk Basic</span></a>
+      <a class="btn pro" href="https://apps.apple.com/app/kubedesk-pro/id6754831864?mt=12" rel="noopener"><span><small>2-week free trial</small>KubeDesk Pro</span></a>
+    </div>
+  </div>
+</section>
+</main>
 
-                <div class="feature-card">
-                    <div class="feature-icon">🔐</div>
-                    <h3>Secure by Design</h3>
-                    <p>App sandboxed with minimal permissions. Your credentials and data never leave your device.</p>
-                </div>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="/support.html">Support</a><a href="/privacy.html">Privacy Policy</a><a href="/copyright.html">Copyright &amp; Legal</a><a href="https://github.com/kubedeskpro/kubedesk-helper">KubeDesk helper on GitHub</a></nav>
+    <p>&copy; 2026 KubeDesk. Kubernetes is a registered trademark of the Linux Foundation. Mac and macOS are trademarks of Apple Inc.</p>
+  </div>
+</footer>
 
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Real-time Updates</h3>
-                    <p>Watch pods, deployments, and services update in real-time without manual refreshing.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <h3>Command Palette</h3>
-                    <p>Press Cmd+K to instantly find any resource, pod, or action across all your clusters.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Resource Management</h3>
-                    <p>View, edit, delete, and manage all your Kubernetes resources with an intuitive interface.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comparison Section -->
-    <section class="section-gradient" id="comparison">
-        <div class="section">
-            <h2 class="section-title" style="color: var(--dark);">Choose Your Plan</h2>
-            <p class="section-subtitle">KubeDesk Basic is free and perfect for individual developers. Go Pro for advanced features.</p>
-
-            <div class="comparison-wrapper">
-                <table class="comparison-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th>
-                                <div class="plan-header">
-                                    <span class="plan-name">Basic</span>
-                                    <span class="plan-price">Free</span>
-                                </div>
-                            </th>
-                            <th>
-                                <div class="plan-header">
-                                    <span class="plan-name">Pro</span>
-                                    <span class="plan-price">Subscription</span>
-                                </div>
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Connect to multiple clusters</td>
-                            <td><span class="check">✓</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>View Pods, Deployments, Services</td>
-                            <td><span class="check">✓</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Real-time log streaming</td>
-                            <td><span class="check">✓</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Command Palette (Cmd+K)</td>
-                            <td><span class="check">✓</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Port forwarding</td>
-                            <td><span class="check">✓</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Custom Resource Definitions (CRDs)</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Integrated Terminal with saved commands</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Helm Dashboard & rollback</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Nodes & Events monitoring</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>Advanced port-forwarding profiles</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                        <tr>
-                            <td>All future features included</td>
-                            <td><span class="cross">—</span></td>
-                            <td><span class="check">✓</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <h2>Ready to simplify your Kubernetes workflow?</h2>
-        <p>Download KubeDesk today and experience the difference.</p>
-        <div class="app-store-buttons">
-            <a href="https://apps.apple.com/ca/app/kubedesk-basic/id6756553008?mt=12" class="app-store-btn basic" target="_blank" rel="noopener">
-                <svg class="apple-icon" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                <div>
-                    <span class="label">Free Forever</span>
-                    <span class="name">KubeDesk Basic</span>
-                </div>
-            </a>
-            <a href="https://apps.apple.com/ca/app/kubedesk-pro/id6754831864?mt=12" class="app-store-btn basic" target="_blank" rel="noopener">
-                <svg class="apple-icon" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                <div>
-                    <span class="label">2-Week Free Trial</span>
-                    <span class="name">KubeDesk Pro</span>
-                </div>
-            </a>
-        </div>
-        <p style="margin-top: 15px; opacity: 0.8; font-size: 0.9em;">Available on the Mac App Store</p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="support.html">Support</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="copyright.html">Copyright & Legal</a>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 KubeDesk. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Carousel JavaScript -->
-    <script>
-        let currentSlide = 0;
-        const carousel = document.getElementById('carousel');
-        const slides = carousel.querySelectorAll('.carousel-slide');
-        const totalSlides = slides.length;
-        const dotsContainer = document.getElementById('carouselDots');
-
-        // Create dots
-        for (let i = 0; i < totalSlides; i++) {
-            const dot = document.createElement('div');
-            dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-            dot.onclick = () => goToSlide(i);
-            dotsContainer.appendChild(dot);
-        }
-
-        function updateCarousel() {
-            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
-            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentSlide);
-            });
-        }
-
-        function moveCarousel(direction) {
-            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-            updateCarousel();
-        }
-
-        function goToSlide(index) {
-            currentSlide = index;
-            updateCarousel();
-        }
-
-        // Auto-advance carousel
-        setInterval(() => moveCarousel(1), 5000);
-    </script>
+<script>
+(function(){
+  var track=document.getElementById('track'),slides=track.children,dots=document.getElementById('dots'),i=0,timer;
+  for(var n=0;n<slides.length;n++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Screenshot '+(n+1));b.onclick=(function(k){return function(){go(k);stop();};})(n);dots.appendChild(b);}
+  function mark(){[].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}
+  function go(k){i=(k+slides.length)%slides.length;track.scrollTo({left:slides[i].offsetLeft,behavior:'smooth'});mark();}
+  function stop(){clearInterval(timer);}
+  document.querySelector('.gal-btn.prev').onclick=function(){go(i-1);stop();};
+  document.querySelector('.gal-btn.next').onclick=function(){go(i+1);stop();};
+  track.addEventListener('scroll',function(){var k=Math.round(track.scrollLeft/track.clientWidth);if(k!==i){i=k;mark();}},{passive:true});
+  ['pointerdown','focusin','mouseenter'].forEach(function(e){track.addEventListener(e,stop);});
+  mark();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go(i+1);},6000);}
+})();
+</script>
 </body>
 </html>
